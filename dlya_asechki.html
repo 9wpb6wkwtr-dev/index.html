@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbe8ef">
+<title>маленький мир для асечки ♡</title>
+<style>
+:root{
+  --pink:#f5d6e2; --deep:#a76580; --ink:#775365; --cream:#fffaf7;
+  --line:#efd4df; --rose:#e9b9cc;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%,#fff 0 2px,transparent 3px),
+    radial-gradient(circle at 88% 20%,#fff 0 2px,transparent 3px),
+    linear-gradient(180deg,#fff7fa,#fcecf2 48%,#fff9f6);
+  font-family:Georgia,"Times New Roman",serif;
+}
+button{font:inherit}
+.wrap{width:min(760px,92%);margin:auto}
+.top-note{text-align:center;padding:18px 10px 0;font:12px/1.6 Arial,sans-serif;letter-spacing:2px;color:#b8879b}
+.hero{min-height:88vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:44px 0 58px;position:relative}
+.paper{
+  background:rgba(255,250,247,.88);border:1px solid #f0d7e1;
+  border-radius:28px;padding:clamp(28px,6vw,58px) clamp(20px,6vw,54px);
+  box-shadow:0 14px 45px #c88da51c;position:relative;overflow:hidden;
+}
+.paper:before,.paper:after{content:"";position:absolute;width:72px;height:72px;border:1px dashed #e8bdce;border-radius:50%;opacity:.6}
+.paper:before{top:-38px;left:-30px}.paper:after{bottom:-38px;right:-30px}
+.bow{font-size:30px;color:#d99ab4;letter-spacing:8px;margin-bottom:18px}
+h1{font-size:clamp(34px,8vw,60px);font-weight:normal;line-height:1.08;color:var(--deep);margin:0 0 18px}
+.subtitle{font-size:17px;line-height:1.8;max-width:480px;margin:0 auto 26px}
+.date{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:9px 18px;color:#a86f88;font:12px Arial,sans-serif;letter-spacing:1px;background:#fff9fb}
+.scroll{display:block;margin-top:35px;color:#b17d94;text-decoration:none;font:12px Arial,sans-serif;letter-spacing:1px}
+.sparkle{position:absolute;color:#e3a9c0;font-size:20px;animation:float 4s ease-in-out infinite}
+.s1{top:14%;left:8%}.s2{top:24%;right:9%;animation-delay:1s}.s3{bottom:15%;left:14%;animation-delay:2s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(12deg)}}
+section{padding:42px 0}
+.section-card{background:#fffaf8d9;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,38px);box-shadow:0 8px 28px #c88da512}
+.kicker{text-align:center;color:#bd8ba0;font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+h2{text-align:center;font-size:clamp(25px,6vw,36px);font-weight:normal;color:var(--deep);margin:10px 0 18px}
+p{font-size:16px;line-height:1.9}
+.center{text-align:center}
+.heartline{text-align:center;color:#d9a2b7;letter-spacing:8px;margin:18px 0}
+.memory{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.memory div{background:#fff1f5;border:1px dashed #e9c5d3;border-radius:17px;padding:18px 14px;text-align:center;min-height:110px;display:flex;flex-direction:column;justify-content:center}
+.memory b{font-weight:normal;color:#a76580;font-size:18px;margin-bottom:8px}
+.memory span{font-size:13px;line-height:1.6;color:#987487}
+.btn{border:1px solid #e6bfd0;background:#f9e3eb;color:#99627b;border-radius:30px;padding:12px 20px;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#f4d5e1}
+.secret{display:none;margin:20px auto 0;padding:18px;background:#fff1f5;border-radius:16px;max-width:480px;line-height:1.8;text-align:center}
+.secret.show{display:block;animation:appear .35s ease}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.envelope-wrap{text-align:center;margin:25px 0 5px}
+.envelope{width:180px;height:116px;margin:10px auto 18px;position:relative;background:#f2cbd9;border-radius:8px;cursor:pointer;box-shadow:0 8px 20px #c88da526;transition:.25s}
+.envelope:before{content:"";position:absolute;inset:0;background:#f8dce6;clip-path:polygon(0 0,50% 58%,100% 0);border-radius:8px 8px 0 0;transform-origin:top;transition:.4s}
+.envelope:after{content:"♡";position:absolute;left:0;right:0;top:43px;font-size:27px;color:#b77994}
+.envelope.open:before{transform:rotateX(180deg);opacity:.5}
+.letter{display:none;max-width:520px;margin:0 auto;background:#fff7f4;border:1px solid #efd6df;border-radius:18px;padding:22px;text-align:left;line-height:1.9;animation:appear .4s}
+.letter.show{display:block}
+footer{text-align:center;padding:35px 10px 55px;color:#b58a9d;font-size:13px}
+.tiny{font:11px Arial,sans-serif;letter-spacing:1px}
+@media(max-width:520px){.memory{grid-template-columns:1fr}.hero{min-height:82vh}.subtitle{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="top-note">✿ маленькая страничка, сделанная специально для тебя ✿</div>
+
+<header class="hero wrap">
+  <span class="sparkle s1">✧</span><span class="sparkle s2">♡</span><span class="sparkle s3">✦</span>
+  <div class="paper">
+    <div class="bow">୨୧　୨୧　୨୧</div>
+    <h1>для моей<br>асечки ♡</h1>
+    <p class="subtitle">я приготовила для тебя кое-что маленькое.<br>точнее, целую маленькую страничку.</p>
+    <span class="date">наша история началась 29 июня</span>
+    <a class="scroll" href="#начало">листай потихоньку ↓</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="начало">
+    <div class="section-card">
+      <div class="kicker">немного важных слов</div>
+      <h2>как же хорошо, что мы встретились</h2>
+      <p class="center">мы познакомились в интернете, и тогда я даже не представляла, что однажды ты станешь настолько важным для меня человеком.</p>
+      <p class="center">удивительно, как кто-то, кто сначала был просто по ту сторону экрана, может стать таким близким. расстояние не отменяет того, насколько человек дорог.</p>
+      <div class="heartline">♡　✧　♡</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-card">
+      <div class="kicker">это всё о тебе</div>
+      <h2>мне нравится в тебе всё</h2>
+      <p class="center">не хочу выбирать отдельные качества и составлять список, будто у тебя есть только несколько причин быть любимой.</p>
+      <p class="center">я ценю всё, что касается тебя. твои слова, мысли, привычки, настроение, твои смешные моменты и даже те мелочи, которые ты сама можешь не замечать.</p>
+      <p class="center">для меня ты полностью хороша. просто потому, что ты — это ты.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-card">
+      <div class="kicker">маленькая коллекция</div>
+      <h2>несколько причин улыбнуться</h2>
+      <div class="memory">
+        <div><b>♡ ты — это ты</b><span>и этого уже достаточно, чтобы быть особенной для меня.</span></div>
+        <div><b>✧ наши разговоры</b><span>даже обычный день может стать чуточку лучше.</span></div>
+        <div><b>୨୧ твои мелочи</b><span>то, что кажется тебе обычным, мне тоже дорого.</span></div>
+        <div><b>☁ наша дружба</b><span>я очень рада, что она у нас есть.</span></div>
+      </div>
+      <p class="center tiny" style="margin-top:20px">и это далеко не весь список. он просто не поместился бы сюда ♡</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-card center">
+      <div class="kicker">секретная кнопочка</div>
+      <h2>тут кое-что спрятано</h2>
+      <p>нажми. это не ловушка. наверное.</p>
+      <button class="btn" id="secretBtn">открыть секрет ♡</button>
+      <div class="secret" id="secret">официальное заявление: асечка заслуживает много-много хорошего. это не обсуждается. печать поставлена: ♡</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-card center">
+      <div class="kicker">самое главное</div>
+      <h2>письмо для тебя</h2>
+      <p>я оставила здесь ещё немного слов. открой конверт ♡</p>
+      <div class="envelope-wrap">
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="открыть письмо"></div>
+        <button class="btn" id="letterBtn">прочитать письмо</button>
+      </div>
+      <div class="letter" id="letter">
+        асечка, я правда очень рада, что мы познакомились 29 июня. иногда мне сложно подобрать слова, чтобы объяснить, насколько ты мне дорога, но я всё равно хочу попробовать.<br><br>
+        я ценю тебя целиком. не за что-то одно, не за то, что ты всегда должна быть весёлой или идеальной. мне дорога именно ты, настоящая, со всеми твоими мыслями, чувствами и маленькими особенностями.<br><br>
+        спасибо за нашу дружбу, за разговоры и за то, что ты есть в моей жизни. пусть у тебя будет побольше спокойных счастливых дней, поводов смеяться и людей, рядом с которыми можно быть собой.<br><br>
+        очень-очень ценю тебя. с любовью и кучей виртуальных бантиков, ♡
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="bow">୨୧</div>
+  <div>это маленькое место всегда будет напоминать, как я рада нашей дружбе.</div>
+  <div style="margin-top:12px">для асечки ♡</div>
+</footer>
+
+<script>
+const secretBtn=document.getElementById('secretBtn');
+const secret=document.getElementById('secret');
+secretBtn.addEventListener('click',()=>{
+  secret.classList.toggle('show');
+  secretBtn.textContent=secret.classList.contains('show')?'спрятать секрет':'открыть секрет ♡';
+});
+const envelope=document.getElementById('envelope');
+const letter=document.getElementById('letter');
+const letterBtn=document.getElementById('letterBtn');
+function toggleLetter(){
+  envelope.classList.toggle('open');
+  letter.classList.toggle('show');
+  letterBtn.textContent=letter.classList.contains('show')?'закрыть письмо':'прочитать письмо';
+}
+envelope.addEventListener('click',toggleLetter);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleLetter();}});
+letterBtn.addEventListener('click',toggleLetter);
+</script>
+</body>
+</html>
